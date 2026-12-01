@@ -6,7 +6,8 @@ BatteryIQ is a full-stack EV battery health estimation and trade-in valuation pl
 
 It estimates battery State of Health (SoH), analyzes battery-related factors, generates appraisal reports, and provides battery-adjusted vehicle valuation.
 
----
+live deloyement :https://battery-iq-2fvy.vercel.app/
+backend live :https://battery-iq-e3es.vercel.app/
 
 ## 📸 Screenshots
 

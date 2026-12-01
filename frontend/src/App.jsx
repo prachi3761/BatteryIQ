@@ -79,7 +79,7 @@ function RiskBadge({ level }) {
 
 /* ---------- API helper ---------- */
 async function api(path, { method = 'GET', body, token, blob } = {}) {
-  const res = await fetch('https://battery-iq-g139.vercel.app/api' + path, {
+  const res = await fetch('https://battery-iq-1x57.vercel.app/api' + path, {
     method,
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: body ? JSON.stringify(body) : undefined,

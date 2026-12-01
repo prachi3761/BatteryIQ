@@ -1,0 +1,676 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ---------- Tokens ---------- */
+:root {
+  --ink: #0f172a;
+  --ink-soft: #1e293b;
+  --teal: #2bb6a3;
+  --teal-dark: #1f8f80;
+  --bg: #f1f5f9;
+  --line: #e2e8f0;
+  --muted: #64748b;
+  --card-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  --sidebar-w: 250px;
+}
+
+/* ---------- Reset (also neutralises the default Vite template styles) ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  display: block;
+  text-align: left;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0 0 6px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+h1 { font-size: 1.8rem; font-weight: 800; }
+h2 { font-size: 1.15rem; font-weight: 700; }
+h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+p { margin: 6px 0; }
+ul { padding-left: 18px; }
+
+a { color: var(--teal-dark); }
+
+/* ---------- Layout ---------- */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100vh;
+}
+
+.main {
+  min-width: 0; /* lets wide tables scroll inside their own container */
+  padding: 32px 40px 48px;
+  max-width: 1240px;
+  width: 100%;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px 22px;
+  background: var(--ink);
+  color: #e2e8f0;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  margin: 0 0 30px;
+  padding: 0 10px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.menu-title {
+  margin: 0 0 8px;
+  padding: 0 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #cbd5e1;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+.sidebar nav a.active {
+  background: var(--teal);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 18px 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.sidebar-bottom a {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+/* ---------- Page header ---------- */
+main header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+main header h1 { margin-bottom: 2px; }
+main header p { margin: 0; color: var(--muted); }
+
+/* ---------- Welcome banner (battery-cell motif is the one decorative moment) ---------- */
+.welcome {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+  padding: 28px 30px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.welcome h2 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.welcome p {
+  max-width: 55%;
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.welcome::after {
+  content: '';
+  position: absolute;
+  right: 44px;
+  top: 50%;
+  width: 170px;
+  height: 64px;
+  transform: translateY(-50%);
+  border: 3px solid var(--teal);
+  border-radius: 12px;
+  padding: 5px;
+  background: repeating-linear-gradient(90deg, var(--teal) 0 28px, transparent 28px 34px);
+  background-clip: content-box;
+}
+
+.welcome::before {
+  content: '';
+  position: absolute;
+  right: 34px;
+  top: 50%;
+  width: 10px;
+  height: 24px;
+  transform: translateY(-50%);
+  border-radius: 0 4px 4px 0;
+  background: var(--teal);
+}
+
+/* ---------- Stat cards ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+.stat-card span { color: var(--muted); font-size: 0.85rem; font-weight: 500; }
+.stat-card h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.stat-card small { color: #94a3b8; font-size: 0.78rem; }
+
+/* ---------- Content cards ---------- */
+.content-card {
+  margin-bottom: 20px;
+  padding: 22px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+.content-card p { color: var(--muted); }
+.content-card button { margin-top: 10px; }
+
+/* ---------- Form controls ---------- */
+button {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--teal);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+button:hover:not(:disabled) { filter: brightness(0.93); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: var(--ink);
+  background: #fff;
+}
+
+input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--teal);
+}
+
+/* focus uses box-shadow so it still shows over the inline borders in the JSX */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(43, 182, 163, 0.3);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--teal-dark);
+  outline-offset: 2px;
+}
+
+.sidebar a:focus-visible { outline-color: #fff; }
+
+input::placeholder { color: #94a3b8; }
+
+label { cursor: default; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; }
+
+th,
+td {
+  padding: 8px;
+  vertical-align: middle;
+  text-align: left;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody tr:hover { background: #f8fafc; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 16px;
+  }
+
+  .sidebar h2 { margin-bottom: 14px; }
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+  .sidebar-bottom { margin-top: 14px; padding-top: 12px; }
+
+  .main { padding: 22px 16px 36px; }
+
+  .welcome p { max-width: none; }
+  .welcome::before,
+  .welcome::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+
+
+/* ===== BatteryIQ Premium Dashboard Theme Fix ===== */
+
+body:has(.dbx) {
+  background: #071522 !important;
+  color: #e7f5fa !important;
+}
+
+.app:has(.dbx) {
+  background: #071522 !important;
+  min-height: 100vh;
+}
+
+.main:has(.dbx) {
+  background: #071522 !important;
+  color: #e7f5fa !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  padding: 30px 34px 45px !important;
+}
+
+/* Premium sidebar */
+.app:has(.dbx) .sidebar {
+  background: linear-gradient(180deg, #071b2b, #04131f) !important;
+  border-right: 1px solid #1b4658;
+}
+
+.app:has(.dbx) .sidebar h2 {
+  color: #f5ffff !important;
+}
+
+.app:has(.dbx) .sidebar nav a {
+  color: #a9c3d0 !important;
+  border: 1px solid transparent;
+  transition: .2s ease;
+}
+
+.app:has(.dbx) .sidebar nav a:hover {
+  background: #123649 !important;
+  color: #ffffff !important;
+  border-color: #236273;
+}
+
+.app:has(.dbx) .sidebar nav a.active {
+  background: linear-gradient(100deg, #19cbb9, #42e9d2) !important;
+  color: #04252b !important;
+  box-shadow: 0 5px 20px #18d9c533;
+}
+
+.app:has(.dbx) .sidebar-bottom {
+  border-top-color: #244454;
+  color: #9bb4c1;
+}
+
+.app:has(.dbx) .sidebar-bottom a {
+  color: #48e9d7;
+}
+
+/* Keep dashboard full width */
+.dbx {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Premium heading */
+.dbx-head h1 {
+  color: #f5fbff !important;
+}
+
+.dbx-head p {
+  color: #9bb5c4 !important;
+}
+
+/* Improve dashboard card depth */
+.dbx-stat,
+.dbx-section,
+.dbx-step {
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.045);
+}
+
+.dbx-stat:hover,
+.dbx-step:hover {
+  transform: translateY(-3px);
+  border-color: #35cfc5;
+  transition: .2s ease;
+}
+
+/* Dashboard responsive spacing */
+@media (max-width: 900px) {
+  .main:has(.dbx) {
+    padding: 22px 16px 35px !important;
+  }
+}
+
+/* ==========================================
+   BATTERYIQ — PREMIUM APP-WIDE THEME
+   Applies to all pages except Login
+========================================== */
+
+.app {
+  background: #071522 !important;
+  color: #e8f5fc !important;
+}
+
+.app .main {
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(16, 100, 145, .15), transparent 38%),
+    linear-gradient(145deg, #091b2b, #071522 65%, #0a1d2c) !important;
+  color: #e8f5fc !important;
+  max-width: none !important;
+}
+
+/* Page headings */
+.app .main header h1,
+.app .main h1,
+.app .main h2,
+.app .main h3 {
+  color: #f0f9ff !important;
+}
+
+.app .main header p,
+.app .main p {
+  color: #a8bdcc;
+}
+
+/* Glass panels and cards */
+.app .main .content-card,
+.app .main .stat-card,
+.app .main .welcome,
+.app .main form,
+.app .main section {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 51, 75, .96),
+    rgba(9, 29, 46, .98)
+  ) !important;
+  border: 1px solid rgba(74, 190, 220, .22);
+  border-radius: 18px;
+  color: #e8f5fc !important;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .06);
+  backdrop-filter: blur(14px);
+}
+
+/* Vehicle list and individual panels */
+.app .main .content-card {
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.app .main .content-card:hover {
+  border-color: rgba(63, 211, 220, .42);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, .3),
+    0 0 22px rgba(30, 190, 210, .06);
+}
+
+/* Form labels */
+.app .main label,
+.app .main .content-card label {
+  color: #c5dce8 !important;
+  font-weight: 600;
+}
+
+/* Inputs, dropdowns and textareas */
+.app .main input:not([type="checkbox"]),
+.app .main select,
+.app .main textarea {
+  background: linear-gradient(145deg, #102b40, #0b2032) !important;
+  color: #f0faff !important;
+  border: 1px solid #31546a !important;
+  border-radius: 10px !important;
+  padding: 11px 13px;
+  transition: .2s ease;
+}
+
+.app .main input::placeholder,
+.app .main textarea::placeholder {
+  color: #829dad !important;
+}
+
+.app .main input:focus,
+.app .main select:focus,
+.app .main textarea:focus {
+  border-color: #36d8d0 !important;
+  box-shadow: 0 0 0 3px rgba(54, 216, 208, .13) !important;
+}
+
+/* Buttons */
+.app .main button {
+  background: linear-gradient(120deg, #20cbbb, #55e5d6) !important;
+  color: #06242b !important;
+  border: 1px solid rgba(140, 255, 242, .35);
+  border-radius: 10px;
+  font-weight: 800;
+  box-shadow: 0 5px 16px rgba(28, 207, 190, .16);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.app .main button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(28, 207, 190, .25);
+}
+
+/* Tables — appraisal history and analytics */
+.app .main table {
+  color: #e5f4fb !important;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.app .main th {
+  color: #67dcd8 !important;
+  background: rgba(27, 70, 93, .65);
+  padding: 13px 10px;
+}
+
+.app .main td {
+  color: #d1e3ed !important;
+  border-bottom: 1px solid rgba(119, 174, 198, .13);
+  padding: 13px 10px;
+}
+
+.app .main tbody tr:hover {
+  background: rgba(49, 151, 171, .12) !important;
+}
+
+/* Links and muted text */
+.app .main a {
+  color: #55e5d6;
+}
+
+.app .main small {
+  color: #9bb5c5;
+}
+
+/* Risk labels remain visible */
+.app .main .badge,
+.app .main [class*="risk"] {
+  text-shadow: none;
+}
+
+/* Scrollbars */
+.app .main * {
+  scrollbar-color: #28566b #0a1b2a;
+  scrollbar-width: thin;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .app .main {
+    padding: 20px 14px 32px !important;
+  }
+
+  .app .main .content-card {
+    padding: 16px;
+  }
+
+  .app .main table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* ===== FIX: DARK DROPDOWNS & FILE INPUTS ===== */
+
+/* Keep native form controls in dark mode */
+.app .main select,
+.app .main input,
+.app .main textarea {
+  color-scheme: dark !important;
+}
+
+/* Dropdown closed state */
+.app .main select {
+  background-color: #102b40 !important;
+  color: #f0faff !important;
+  border: 1px solid #39718e !important;
+  min-height: 42px;
+}
+
+/* Dropdown opened options — fix white popup */
+.app .main select option {
+  background: #102b40 !important;
+  color: #f0faff !important;
+  padding: 12px;
+}
+
+/* Selected dropdown option */
+.app .main select option:checked {
+  background: #087e91 !important;
+  color: #ffffff !important;
+}
+
+/* File upload field */
+.app .main input[type="file"] {
+  background: #102b40 !important;
+  color: #d9edf7 !important;
+  border: 1px solid #39718e !important;
+  border-radius: 10px !important;
+  padding: 8px !important;
+  max-width: 100%;
+}
+
+/* File upload button */
+.app .main input[type="file"]::file-selector-button {
+  background: linear-gradient(120deg, #20cbbb, #55e5d6);
+  color: #06242b;
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 13px;
+  margin-right: 12px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Search and filter fields */
+.app .main input[type="search"],
+.app .main input:not([type="checkbox"]):not([type="file"]) {
+  background-color: #102b40 !important;
+  color: #f0faff !important;
+}
+
+/* Prevent white autofill backgrounds */
+.app .main input:-webkit-autofill {
+  -webkit-text-fill-color: #f0faff !important;
+  -webkit-box-shadow: 0 0 0 1000px #102b40 inset !important;
+}

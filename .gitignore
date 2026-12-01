@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Environment files and API keys
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+
+# Build files
+dist/
